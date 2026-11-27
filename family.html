@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Family — Aiman Bin Asman</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ================= INTERACTIVE FAMILY IMAGE MAP ================= */
+    .family-map-container {
+      position: relative;
+      display: block;
+      width: 100%;
+      max-width: 780px;
+      margin: 18px auto 10px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(5, 10, 24, 0.85);
+    }
+
+    .family-map-container img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .family-map-container area {
+      cursor: pointer;
+    }
+
+    .member-hud-tag {
+      position: absolute;
+      transform: translate(-50%, -115%);
+      background: rgba(5, 10, 24, 0.94);
+      border: 1px solid var(--accent, #38bdf8);
+      border-radius: 8px;
+      padding: 8px 14px;
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 20;
+      min-width: 210px;
+      max-width: 90%;
+    }
+
+    .member-hud-tag.visible {
+      opacity: 1;
+      transform: translate(-50%, -125%);
+    }
+
+    .member-hud-tag::after {
+      content: '';
+      position: absolute;
+      bottom: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 7px 7px 0;
+      border-style: solid;
+      border-color: var(--accent, #38bdf8) transparent transparent transparent;
+    }
+
+    .member-role {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent, #38bdf8);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .member-name {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .family-target-bar {
+      text-align: center;
+      font-size: 0.88rem;
+      margin-top: 8px;
+    }
+
+    .family-quick-chips {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .family-chip-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .family-chip-btn:hover,
+    .family-chip-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    /* ================= 3-SLIDE FAMILY MOMENTS SHOWCASE ================= */
+    .fam-slideshow {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(5, 10, 24, 0.85);
+      margin-top: 16px;
+    }
+
+    .fam-slides-track {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 450px;
+    }
+
+    .fam-slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .fam-slide.active {
+      display: block;
+    }
+
+    .fam-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .fam-caption-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 16px;
+      background: rgba(2, 6, 16, 0.88);
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      font-size: 0.85rem;
+    }
+
+    .fam-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(5, 8, 17, 0.72);
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .fam-nav-btn.prev { left: 14px; }
+    .fam-nav-btn.next { right: 14px; }
+
+    .fam-dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .fam-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(148, 163, 184, 0.4);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .fam-dot.active {
+      background: var(--accent, #38bdf8);
+      transform: scale(1.2);
+    }
+
+    @media (max-width: 600px) {
+      .member-hud-tag {
+        min-width: 165px;
+        padding: 6px 10px;
+      }
+
+      .member-role {
+        font-size: 0.62rem;
+      }
+
+      .member-name {
+        font-size: 0.76rem;
+      }
+
+      .family-target-bar {
+        font-size: 0.8rem;
+      }
+
+      .fam-slides-track {
+        aspect-ratio: 4 / 3;
+        max-height: 280px;
+      }
+
+      .fam-nav-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 0.85rem;
+      }
+
+      .fam-nav-btn.prev { left: 8px; }
+      .fam-nav-btn.next { right: 8px; }
+
+      .fam-caption-bar {
+        padding: 10px 12px;
+        font-size: 0.76rem;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <canvas id="topoCanvas"></canvas>
+
+  <nav class="floating-nav" id="floatingNav" aria-label="Primary Navigation">
+    <div class="ghost-mascot" id="ghostMascot" aria-hidden="true">
+      <svg viewBox="0 0 36 36" width="28" height="28">
+        <path d="M18 4C11 4 7 9.2 7 16v14l3.6-2.8L14.3 30 18 27.2 21.7 30l3.7-2.8L29 30V16C29 9.2 25 4 18 4z" fill="currentColor"/>
+        <circle cx="14" cy="15.5" r="2" fill="#050811"/>
+        <circle cx="22" cy="15.5" r="2" fill="#050811"/>
+        <path d="M15.5 20c1.4 1.2 3.6 1.2 5 0" stroke="#050811" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="biodata.html" class="nav-link">Biodata</a>
+    <a href="education.html" class="nav-link">Education</a>
+    <a href="experience.html" class="nav-link">Experience</a>
+    <a href="family.html" class="nav-link active">Family</a>
+    <a href="gallery.html" class="nav-link">Gallery</a>
+  </nav>
+
+  <section class="section" style="padding-top: 130px;">
+    <div class="container">
+      <span class="badge">Household Directory • Kota Marudu &amp; Tawau, Sabah</span>
+      <h1 class="section-title">Family &amp; Household Archives</h1>
+      <p class="section-desc">
+        Honoring family roots and lineage across <b>Kota Marudu &amp; Tawau, Sabah, Malaysia</b>.
+        This page features an interactive <b>HTML Image Map</b> with coordinate navigation for the
+        <abbr title="Web Content Management & Design">IMD318</abbr> curriculum, household registry details,
+        and a 3-slide family moments visual archive.
+      </p>
+
+      <!-- Internal Anchor Links -->
+      <div class="anchor-bar" aria-label="Page Sections">
+        <a href="#household-registry">Household Registry</a>
+        <a href="#family-image-map">Interactive Image Map</a>
+        <a href="#parents-box">Parents' Pillars</a>
+        <a href="#siblings-box">Siblings Camaraderie</a>
+        <a href="#family-moments">Family Moments Reel (3 Slides)</a>
+        <a href="#site-footer">Site Map &amp; Info</a>
+      </div>
+
+      <!-- Complex Table (Rowspan & Colspan) -->
+      <div id="household-registry" style="margin-top: 28px;">
+        <h2 class="col-heading">Household Registry</h2>
+        <p class="section-desc" style="margin-bottom: 18px;">
+          Overview of immediate family members, roles, and household base in Sabah.
+        </p>
+        <div class="table-wrap">
+          <table class="rubric-table">
+            <thead>
+              <tr>
+                <th>Role / Kinship</th>
+                <th>Designation</th>
+                <th>Notes &amp; Responsibilities</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>Father</b></td>
+                <td>Mr. Asman Bin Abd. Rahman</td>
+                <td>Primary School Teacher</td>
+              </tr>
+              <tr>
+                <td><b>Mother</b></td>
+                <td>Mrs. Anisah Bulah Abdullah</td>
+                <td>Primary School Teacher</td>
+              </tr>
+              <tr>
+                <td rowspan="3"><b>Siblings</b></td>
+                <td>Aiman (Self)</td>
+                <td>UiTM Undergraduate Student</td>
+              </tr>
+              <tr>
+                <td>Arlisa Najwa (Little Sister)</td>
+                <td>Secondary School Scholar</td>
+              </tr>
+              <tr>
+                <td>Azfar Akim (Little Brother)</td>
+                <td>Primary School Scholar</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td><b>Family Base</b></td>
+                <td colspan="2">Kota Marudu &amp; Tawau, Sabah, Malaysia</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- Interactive HTML Image Map (<map> and <area>) -->
+      <section id="family-image-map" style="margin-top: 48px;">
+        <h2 class="col-heading">Interactive Family Image Map</h2>
+        <p class="section-desc" style="margin-bottom: 12px;">
+          <i>Tap directly on each family member in the portrait (or select a tag below) to identify their name and household role:</i>
+        </p>
+
+        <div class="family-map-container" id="familyMapWrapper">
+          <img src="Asmanfam.jpeg" id="familyBannerImg" alt="Family Portrait Banner" usemap="#family-map">
+
+          <!-- Floating Name Tag Overlay -->
+          <div id="memberHudTag" class="member-hud-tag">
+            <span class="member-role" id="hudRole">ROLE</span>
+            <span class="member-name" id="hudName">NAME</span>
+          </div>
+
+          <!-- Coordinates mapped to a 1000 x 562 base grid (auto-scaled by JS below, zero overlap) -->
+          <map name="family-map" id="familyMap">
+            <!-- 1. Left: Little Sister -->
+            <area shape="rect" coords="150,150,275,560" href="javascript:void(0)"
+                  alt="Arlisa Najwa Binti Asman" title="Click to identify"
+                  onclick="revealMember(event, 'LITTLE SISTER', 'ARLISA NAJWA BINTI ASMAN', 21, 32)">
+
+            <!-- 2. Second from Left: Mother -->
+            <area shape="rect" coords="276,170,395,560" href="javascript:void(0)"
+                  alt="Anisah Bulah Abdullah" title="Click to identify"
+                  onclick="revealMember(event, 'MOTHER', 'ANISAH BULAH ABDULLAH', 33, 35)">
+
+            <!-- 3. Center Back: Father -->
+            <area shape="rect" coords="396,130,555,345" href="javascript:void(0)"
+                  alt="Asman Bin Abd. Rahman" title="Click to identify"
+                  onclick="revealMember(event, 'FATHER', 'ASMAN BIN ABD. RAHMAN', 47, 28)">
+
+            <!-- 4. Center Front: Little Brother -->
+            <area shape="rect" coords="365,346,565,560" href="javascript:void(0)"
+                  alt="Azfar Akim Bin Asman" title="Click to identify"
+                  onclick="revealMember(event, 'LITTLE BROTHER', 'AZFAR AKIM BIN ASMAN', 47, 56)">
+
+            <!-- 5. Right: Self (Aiman) -->
+            <area shape="rect" coords="566,120,715,560" href="javascript:void(0)"
+                  alt="Aiman Bin Asman" title="Click to identify"
+                  onclick="revealMember(event, 'SELF', 'AIMAN BIN ASMAN', 64, 28)">
+          </map>
+        </div>
+
+        <!-- Touch-Friendly Quick Select Buttons -->
+        <div class="family-quick-chips" aria-label="Quick Identify Family Members">
+          <button type="button" class="family-chip-btn" onclick="revealMember(event, 'FATHER', 'ASMAN BIN ABD. RAHMAN', 47, 28)">Father</button>
+          <button type="button" class="family-chip-btn" onclick="revealMember(event, 'MOTHER', 'ANISAH BULAH ABDULLAH', 33, 35)">Mother</button>
+          <button type="button" class="family-chip-btn" onclick="revealMember(event, 'SELF', 'AIMAN BIN ASMAN', 64, 28)">Aiman</button>
+          <button type="button" class="family-chip-btn" onclick="revealMember(event, 'LITTLE SISTER', 'ARLISA NAJWA BINTI ASMAN', 21, 32)">Arlisa</button>
+          <button type="button" class="family-chip-btn" onclick="revealMember(event, 'LITTLE BROTHER', 'AZFAR AKIM BIN ASMAN', 47, 56)">Azfar</button>
+        </div>
+
+        <div id="selected-member-bar" class="family-target-bar">
+          [TARGET STATUS]: Tap any family member in the portrait to scan identity...
+        </div>
+      </section>
+
+      <!-- Targeted Anchor Sections -->
+      <div class="card-stack" style="margin-top: 36px;">
+        <article id="parents-box" class="glass-card hover-focus">
+          <span class="meta">ROLE: EDUCATORS</span>
+          <h4>Parents' Pillars • Mr. Asman &amp; Mrs. Anisah</h4>
+          <p class="desc">
+            As dedicated primary school educators, my parents instilled core principles of lifelong learning, discipline, and integrity throughout my tertiary education.
+          </p>
+          <a href="#family-image-map" style="color: var(--accent); text-decoration: none; font-size: 0.85rem;">↑ Back to Image Map</a>
+        </article>
+
+        <article id="siblings-box" class="glass-card hover-focus">
+          <span class="meta">STATUS: ACTIVE</span>
+          <h4>Siblings Camaraderie • Arlisa Najwa &amp; Azfar Akim</h4>
+          <p class="desc">
+            Mutual encouragement circle fostering digital creativity, school academic pursuits, and shared goals between secondary and primary school milestones.
+          </p>
+          <a href="#family-image-map" style="color: var(--accent); text-decoration: none; font-size: 0.85rem;">↑ Back to Image Map</a>
+        </article>
+      </div>
+
+      <!-- 3-Slide Family Moments Visual Archive -->
+      <section id="family-moments" style="margin-top: 48px;">
+        <h2 class="col-heading">Family Moments Visual Archive (3 Slides)</h2>
+        <p class="section-desc" style="margin-bottom: 14px;">
+          Archival reel showcasing family events, celebrations, and outdoor gatherings:
+        </p>
+
+        <div class="fam-slideshow" role="region" aria-label="Family Moments Slideshow">
+          <button type="button" class="fam-nav-btn prev" onclick="changeFamSlide(-1)" aria-label="Previous slide">❮</button>
+          <button type="button" class="fam-nav-btn next" onclick="changeFamSlide(1)" aria-label="Next slide">❯</button>
+
+          <div class="fam-slides-track">
+            <div class="fam-slide active">
+              <img src="fam1.jpg" alt="Slide 01 / 03: Family Event 1" onerror="this.src='asmanfamily.jpg'">
+            </div>
+            <div class="fam-slide">
+              <img src="fam2.jpg" alt="Slide 02 / 03: Family Event 2" onerror="this.src='asmanfamily.jpg'">
+            </div>
+            <div class="fam-slide">
+              <img src="fam3.jpg" alt="Slide 03 / 03: Family Event 3" onerror="this.src='asmanfamily.jpg'">
+            </div>
+          </div>
+
+          <div class="fam-caption-bar">
+            <span id="fam-slide-caption">FAMILY NODE: [01 / 03] • KOTA MARUDU &amp; TAWAU FAMILY ARCHIVE</span>
+            <div class="fam-dots" aria-label="Slide indicators">
+              <button type="button" class="fam-dot active" onclick="jumpFamSlide(0)" aria-label="Go to slide 1"></button>
+              <button type="button" class="fam-dot" onclick="jumpFamSlide(1)" aria-label="Go to slide 2"></button>
+              <button type="button" class="fam-dot" onclick="jumpFamSlide(2)" aria-label="Go to slide 3"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <footer class="footer" id="site-footer">
+    <p>
+      <strong>Statement of Responsibility &amp; Ownership:</strong> This page was produced and maintained by
+      <b>Aiman Bin Asman</b> for the <u>IMD318</u> Individual Project.
+    </p>
+    <div class="sitemap-links" aria-label="Site Map">
+      <strong>Site Map:</strong>
+      <a href="index.html">Home</a>
+      <a href="biodata.html">Biodata</a>
+      <a href="education.html">Education</a>
+      <a href="experience.html">Experience</a>
+      <a href="family.html">Family</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="#top">Back to Top ↑</a>
+    </div>
+    <p class="footer-meta">
+      Created: October 10, 2026 | Last Updated: November 27, 2026 | Data Collected: 2023–2026 |
+      Contact: <a href="mailto:aimanfik4647@gmail.com" style="color:var(--accent);">aimanfik4647@gmail.com</a>
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    /* ========================================================
+       INTERACTIVE FAMILY IMAGE MAP CONTROLLER
+       ======================================================== */
+    function revealMember(event, role, fullName, posXPercent, posYPercent) {
+      if (event) event.preventDefault();
+
+      const tag = document.getElementById('memberHudTag');
+      const roleEl = document.getElementById('hudRole');
+      const nameEl = document.getElementById('hudName');
+      const statusBar = document.getElementById('selected-member-bar');
+
+      roleEl.textContent = role;
+      nameEl.textContent = fullName;
+
+      // Clamp horizontal position on narrow mobile screens so tooltip never clips
+      const isMobile = window.innerWidth <= 600;
+      const safeX = isMobile ? Math.min(72, Math.max(28, posXPercent)) : posXPercent;
+      const safeY = isMobile ? Math.max(36, posYPercent) : posYPercent;
+
+      tag.style.left = safeX + '%';
+      tag.style.top = safeY + '%';
+
+      tag.classList.remove('visible');
+      void tag.offsetWidth;
+      tag.classList.add('visible');
+
+      document.querySelectorAll('.family-chip-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.trim().toUpperCase() === role || (role === 'SELF' && btn.textContent.trim() === 'Aiman') || (role === 'LITTLE SISTER' && btn.textContent.trim() === 'Arlisa') || (role === 'LITTLE BROTHER' && btn.textContent.trim() === 'Azfar'));
+      });
+
+      if (statusBar) {
+        statusBar.innerHTML = `[IDENTITY CONFIRMED]: <strong>${role}</strong> — <strong>${fullName}</strong>`;
+      }
+    }
+
+    function resizeImageMap() {
+      const img = document.getElementById('familyBannerImg');
+      const areas = document.querySelectorAll('#familyMap area');
+      if (!img || !areas.length) return;
+
+      const baseWidth = 1000;
+      const baseHeight = 562;
+      const scaleX = img.clientWidth / baseWidth;
+      const scaleY = img.clientHeight / baseHeight;
+
+      areas.forEach(area => {
+        if (!area.dataset.origCoords) {
+          area.dataset.origCoords = area.getAttribute('coords');
+        }
+        const orig = area.dataset.origCoords.split(',').map(Number);
+        const scaled = orig.map((val, idx) =>
+          Math.round(val * (idx % 2 === 0 ? scaleX : scaleY))
+        );
+        area.setAttribute('coords', scaled.join(','));
+      });
+    }
+
+    window.addEventListener('load', resizeImageMap);
+    window.addEventListener('resize', resizeImageMap);
+    document.getElementById('familyBannerImg')?.addEventListener('load', resizeImageMap);
+
+    /* ========================================================
+       3-SLIDE FAMILY MOMENTS SHOWCASE CONTROLLER
+       ======================================================== */
+    let currentFamSlide = 0;
+    const famSlides = document.querySelectorAll('.fam-slide');
+    const famDots = document.querySelectorAll('.fam-dot');
+    const famCaption = document.getElementById('fam-slide-caption');
+    const famLabels = [
+      'FAMILY NODE: [01 / 03] • FAMILY GATHERING & CELEBRATION (01)',
+      'FAMILY NODE: [02 / 03] • FAMILY GATHERING & CELEBRATION (02)',
+      'FAMILY NODE: [03 / 03] • OUTDOOR & HOUSEHOLD ARCHIVE (03)'
+    ];
+
+    function showFamSlide(index) {
+      if (index >= famSlides.length) currentFamSlide = 0;
+      else if (index < 0) currentFamSlide = famSlides.length - 1;
+      else currentFamSlide = index;
+
+      famSlides.forEach((slide, idx) => slide.classList.toggle('active', idx === currentFamSlide));
+      famDots.forEach((dot, idx) => dot.classList.toggle('active', idx === currentFamSlide));
+
+      if (famCaption) {
+        famCaption.textContent = famLabels[currentFamSlide];
+      }
+    }
+
+    function changeFamSlide(direction) {
+      showFamSlide(currentFamSlide + direction);
+    }
+
+    function jumpFamSlide(index) {
+      showFamSlide(index);
+    }
+
+    setInterval(() => {
+      showFamSlide(currentFamSlide + 1);
+    }, 5000);
+  </script>
+</body>
+</html>

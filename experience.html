@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experience — Aiman Bin Asman</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ================= 7-SLIDE MILESTONE EVIDENCE SHOWCASE ================= */
+    .exp-slideshow {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(5, 10, 24, 0.85);
+      margin-top: 16px;
+    }
+
+    .exp-slides-track {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 450px;
+    }
+
+    .exp-slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .exp-slide.active {
+      display: block;
+    }
+
+    .exp-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .exp-caption-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 16px;
+      background: rgba(2, 6, 16, 0.88);
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      font-size: 0.85rem;
+    }
+
+    .exp-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(5, 8, 17, 0.72);
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .exp-nav-btn.prev { left: 14px; }
+    .exp-nav-btn.next { right: 14px; }
+
+    .exp-dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .exp-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(148, 163, 184, 0.4);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .exp-dot.active {
+      background: var(--accent, #38bdf8);
+      transform: scale(1.2);
+    }
+
+    .systems-log-pre {
+      background: rgba(2, 6, 16, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 8px;
+      padding: 14px;
+      overflow-x: auto;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      margin-top: 12px;
+    }
+
+    /* Mobile Table & Slideshow Optimization */
+    #experience-matrix .table-wrap {
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #experience-matrix .rubric-table {
+      min-width: 680px;
+    }
+
+    @media (max-width: 600px) {
+      .exp-slides-track {
+        aspect-ratio: 4 / 3;
+        max-height: 280px;
+      }
+
+      .exp-nav-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 0.85rem;
+      }
+
+      .exp-nav-btn.prev { left: 8px; }
+      .exp-nav-btn.next { right: 8px; }
+
+      .exp-caption-bar {
+        padding: 10px 12px;
+        font-size: 0.76rem;
+      }
+
+      .exp-dot {
+        width: 8px;
+        height: 8px;
+      }
+
+      .systems-log-pre {
+        font-size: 0.72rem;
+        padding: 10px;
+      }
+
+      #experience-matrix .rubric-table th,
+      #experience-matrix .rubric-table td {
+        padding: 10px 12px;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <canvas id="topoCanvas"></canvas>
+
+  <nav class="floating-nav" id="floatingNav" aria-label="Primary Navigation">
+    <div class="ghost-mascot" id="ghostMascot" aria-hidden="true">
+      <svg viewBox="0 0 36 36" width="28" height="28">
+        <path d="M18 4C11 4 7 9.2 7 16v14l3.6-2.8L14.3 30 18 27.2 21.7 30l3.7-2.8L29 30V16C29 9.2 25 4 18 4z" fill="currentColor"/>
+        <circle cx="14" cy="15.5" r="2" fill="#050811"/>
+        <circle cx="22" cy="15.5" r="2" fill="#050811"/>
+        <path d="M15.5 20c1.4 1.2 3.6 1.2 5 0" stroke="#050811" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="biodata.html" class="nav-link">Biodata</a>
+    <a href="education.html" class="nav-link">Education</a>
+    <a href="experience.html" class="nav-link active">Experience</a>
+    <a href="family.html" class="nav-link">Family</a>
+    <a href="gallery.html" class="nav-link">Gallery</a>
+  </nav>
+
+  <section class="section" style="padding-top: 130px;">
+    <div class="container">
+      <span class="badge">Field &amp; Creative Portfolio • IMD318</span>
+      <h1 class="section-title">Professional Experience, Creative Arts &amp; Leadership</h1>
+      <p class="section-desc">
+        Comprehensive operational records detailing industrial training at
+        <b>Pejabat Pendidikan Daerah (PPD) Kota Marudu</b>, district-level floor management, e-sports event coordination,
+        AI agent &amp; bot builds (<b>Hermes Agent</b>, <b>OpenClaw bot</b>, and <b>Deploy AI Academy Cohort 3</b>), creative acting roles in commercial music videos, leadership milestones at
+        <abbr title="Universiti Teknologi MARA">UiTM</abbr>, and foundation co-curricular years.
+      </p>
+
+      <!-- Internal Anchor Links -->
+      <div class="anchor-bar" aria-label="Page Sections">
+        <a href="#evidence-reel">Milestone Evidence Reel</a>
+        <a href="#experience-cards">Role Highlights</a>
+        <a href="#experience-matrix">Experience &amp; Training Matrix</a>
+        <a href="#systems-log">Systems &amp; Media Log</a>
+        <a href="#competencies-distinctions">Competencies &amp; Distinctions</a>
+        <a href="#site-footer">Site Map &amp; Info</a>
+      </div>
+
+      <!-- 7-Slide Milestone Evidence Visual Reel -->
+      <section id="evidence-reel" style="margin-top: 24px;">
+        <h2 class="col-heading">Milestone Evidence Visual Reel (7 Slides)</h2>
+        <p class="section-desc" style="margin-bottom: 14px;">
+          Visual archive covering SMK. Bengkongan, UiTM Samarahan, PPD Kota Marudu ICT internship, Karnival Pendidikan MADANI floor management, KBS &amp; MH-Esport MLBB tournament operations, and <i>"Terus Bersinar"</i> music video scenes.
+        </p>
+
+        <div class="exp-slideshow" role="region" aria-label="Milestone Evidence Slideshow">
+          <button type="button" class="exp-nav-btn prev" onclick="changeExpSlide(-1)" aria-label="Previous slide">❮</button>
+          <button type="button" class="exp-nav-btn next" onclick="changeExpSlide(1)" aria-label="Next slide">❯</button>
+
+          <div class="exp-slides-track">
+            <div class="exp-slide active">
+              <img src="exp-smk.jpg" alt="Slide 01 / 07: SMK. Bengkongan Co-Curricular & Library Evidence">
+            </div>
+            <div class="exp-slide">
+              <img src="exp-uitm.jpg" alt="Slide 02 / 07: UiTM Samarahan Leadership & Campus Evidence">
+            </div>
+            <div class="exp-slide">
+              <img src="exp-ppd.jpg" alt="Slide 03 / 07: PPD Kota Marudu (ICT Intern) Evidence">
+            </div>
+            <div class="exp-slide">
+              <img src="exp-madani.jpg" alt="Slide 04 / 07: Floor Manager — Karnival Pendidikan MADANI Peringkat Daerah Kota Marudu" onerror="this.src='EMANZER.jpg'">
+            </div>
+            <div class="exp-slide">
+              <img src="exp-mlbb.jpg" alt="Slide 05 / 07: AJK Pelaksana — Pertandingan MLBB (KBS & MH-Esport)" onerror="this.src='EMANZER.jpg'">
+            </div>
+            <div class="exp-slide">
+              <img src="exp-mv1.jpg" alt="Slide 06 / 07: Featured Cast in Terus Bersinar Official Music Video (Scene 1)" onerror="this.src='EMANZER.jpg'">
+            </div>
+            <div class="exp-slide">
+              <img src="exp-mv2.jpg" alt="Slide 07 / 07: Terus Bersinar Official Music Video Behind The Scenes (Scene 2)" onerror="this.src='EMANZER.jpg'">
+            </div>
+          </div>
+
+          <div class="exp-caption-bar">
+            <span id="exp-slide-caption">ARCHIVE NODE: [01 / 07] • SMK BENGKONGAN</span>
+            <div class="exp-dots" aria-label="Slide indicators">
+              <button type="button" class="exp-dot active" onclick="jumpExpSlide(0)" aria-label="Go to slide 1"></button>
+              <button type="button" class="exp-dot" onclick="jumpExpSlide(1)" aria-label="Go to slide 2"></button>
+              <button type="button" class="exp-dot" onclick="jumpExpSlide(2)" aria-label="Go to slide 3"></button>
+              <button type="button" class="exp-dot" onclick="jumpExpSlide(3)" aria-label="Go to slide 4"></button>
+              <button type="button" class="exp-dot" onclick="jumpExpSlide(4)" aria-label="Go to slide 5"></button>
+              <button type="button" class="exp-dot" onclick="jumpExpSlide(5)" aria-label="Go to slide 6"></button>
+              <button type="button" class="exp-dot" onclick="jumpExpSlide(6)" aria-label="Go to slide 7"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Key Experience Cards -->
+      <div id="experience-cards" class="card-stack" style="margin-top: 44px;">
+        <article class="glass-card hover-focus">
+          <span class="meta">27 Julai 2026 – 18 September 2026 • Certified Appreciation Award</span>
+          <h4>PPD Kota Marudu — ICT Intern, Bot Developer, Floor Manager &amp; MLBB Committee</h4>
+          <p class="org">Pejabat Pendidikan Daerah (PPD) Kota Marudu, Sabah</p>
+          <p class="desc">
+            Served as <b>Floor Manager</b> for the <i>Karnival Pendidikan MADANI Peringkat Daerah Kota Marudu</i>
+            (stage cues, A/V readiness, VIP protocols, and crowd coordination), <b>AJK Pelaksana</b> for the
+            <i>Pertandingan MLBB</i> organized by <b>Kementerian Belia dan Sukan (KBS) &amp; Kelab MH-Esport</b>,
+            <b>Industrial Trainee (ICT Intern)</b> under <i>Pasukan Teknikal ICT Sekolah (PTIS)</i>,
+            <b>Lead Bot Assistant Developer</b> for <b>NAVIS THE SMARTBOT</b> (<code>@ppdkmBot</code>), and
+            <b>Digital Media Producer</b> in the Corporate Communication &amp; Media Unit.
+          </p>
+        </article>
+
+        <article class="glass-card hover-focus">
+          <span class="meta">AI Training &amp; Agent Builds • Student &amp; Creator</span>
+          <h4>Deploy AI Academy Cohort 3, Hermes Agent &amp; OpenClaw Bot</h4>
+          <p class="org">Deploy AI Academy • Autonomous AI Agents &amp; Bots</p>
+          <p class="desc">
+            Joined as a student in <b>Deploy AI Academy Cohort 3</b> and built custom autonomous workflows including
+            <b>Hermes Agent</b> and an <b>OpenClaw bot</b> to support task automation and digital assistant experiments.
+          </p>
+        </article>
+
+        <article class="glass-card hover-focus">
+          <span class="meta">2024 — Present • Campus Leadership &amp; Entrepreneurship</span>
+          <h4>MPP Candidate &amp; Founder — The Roommate Detergent Solution</h4>
+          <p class="org">Universiti Teknologi MARA (UiTM), Kampus Samarahan</p>
+          <p class="desc">
+            Selected faculty representative candidate for <b>Majlis Perwakilan Pelajar (MPP 2025/2026)</b>, drafted
+            student manifestos, represented UiTM at <i>Kem AMAR Zone Borneo</i>, and managed campus laundry refill
+            logistics and promotion as <b>Founder &amp; Logistics Lead</b> of <i>The Roommate Detergent Solution</i>.
+          </p>
+        </article>
+
+        <article class="glass-card hover-focus">
+          <span class="meta">October 2023 • Creative Arts &amp; Media</span>
+          <h4>Featured Cast / On-Screen Acting Role — "Terus Bersinar" (Hafiz Suip)</h4>
+          <p class="org">Official Music Video Production</p>
+          <p class="desc">
+            Selected as an on-screen cast member for Hafiz Suip's official music video <i>"Terus Bersinar"</i>,
+            collaborating closely with professional film crews and delivering authentic visual expressions on set.
+          </p>
+        </article>
+
+        <article class="glass-card hover-focus">
+          <span class="meta">2019 — 2023 • Secondary School Foundation</span>
+          <h4>Library Prefect (Technical Bureau)</h4>
+          <p class="org">SMK. Bengkongan, Kota Marudu, Sabah</p>
+          <p class="desc">
+            Assisted with technical classification, metadata cataloging, and physical archiving of library resources.
+          </p>
+        </article>
+      </div>
+
+      <!-- Complex Experience, Creative & Practical Training Table -->
+      <div id="experience-matrix" style="margin-top: 56px;">
+        <h2 class="col-heading">Career, Creative &amp; Practical Training Timeline</h2>
+        <p class="section-desc" style="margin-bottom: 18px;">
+          Detailed breakdown of practical attachments, event operations, AI training &amp; agent builds, media credits, and leadership roles.
+        </p>
+        <div class="table-wrap">
+          <table class="rubric-table">
+            <thead>
+              <tr>
+                <th>Duration / Year</th>
+                <th>Designation / Role</th>
+                <th>Organization / Production</th>
+                <th>Core Responsibilities &amp; Verification</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Latihan Industri PPD Kota Marudu (Termasuk Floor Manager & AJK MLBB) -->
+              <tr>
+                <td rowspan="5"><b>27 Julai 2026 – 18 September 2026</b><br><small style="color: var(--accent);">[Certified Appreciation Award]</small></td>
+                <td><b>Floor Manager (Event Operations)</b></td>
+                <td>Karnival Pendidikan MADANI Peringkat Daerah Kota Marudu</td>
+                <td>Appointed as Floor Manager overseeing event stage cues, audio-visual technical readiness, VIP entrance protocols, and dynamic crowd coordination for the district-level education carnival.</td>
+              </tr>
+              <tr>
+                <td><b>Organizing Committee (AJK Pelaksana)</b></td>
+                <td>Pertandingan MLBB anjuran Kementerian Belia dan Sukan (KBS) &amp; Kelab MH-Esport</td>
+                <td>Managed technical tournament bracket execution, team registration logs, player staging coordination, and match lobby administration during the official KBS youth e-sports championship.</td>
+              </tr>
+              <tr>
+                <td><b>Industrial Trainee (ICT Intern)</b></td>
+                <td>Pejabat Pendidikan Daerah Kota Marudu – Pasukan Teknikal ICT Sekolah (PTIS)</td>
+                <td>Assisted in technical ICT troubleshooting, institutional network coordination, digital record upkeep, and technical field assistance.</td>
+              </tr>
+              <tr>
+                <td><b>Lead Bot Assistant Developer</b></td>
+                <td>PPD Kota Marudu Digitalization Taskforce</td>
+                <td>Engineered, scripted, and deployed <b>NAVIS THE SMARTBOT</b> (<code>@ppdkmBot</code>) on Telegram for departmental logistics and inquiries.</td>
+              </tr>
+              <tr>
+                <td><b>Digital Media Producer</b></td>
+                <td>Corporate Communication &amp; Media Unit</td>
+                <td>Designed official departmental graphics, posters, and multimedia documentation under ministerial directives.</td>
+              </tr>
+              <!-- Deploy AI Academy Cohort 3, Hermes Agent & OpenClaw Bot -->
+              <tr>
+                <td><b>Cohort 3 • AI Projects</b><br><small style="color: var(--accent);">[AI Training &amp; Agent Builds]</small></td>
+                <td><b>Student &amp; Agent Builder</b></td>
+                <td>Deploy AI Academy (Cohort 3) • Hermes Agent &amp; OpenClaw Bot</td>
+                <td>Joined Deploy AI Academy Cohort 3 as a student and created <b>Hermes Agent</b> along with an <b>OpenClaw bot</b> for automated assistant and task workflows.</td>
+              </tr>
+              <!-- UiTM Leadership -->
+              <tr>
+                <td rowspan="2"><b>2024 – Present</b></td>
+                <td><b>MPP Candidate &amp; Student Representative</b></td>
+                <td>Majlis Perwakilan Pelajar, UiTM Kampus Samarahan</td>
+                <td>Selected faculty representative candidate; drafted student manifestos and represented UiTM at Kem AMAR Zone Borneo.</td>
+              </tr>
+              <tr>
+                <td><b>Founder &amp; Logistics Lead</b></td>
+                <td>The Roommate Detergent Solution</td>
+                <td>Managed student laundry refill supply operations across campus dormitories, including inventory and promotion.</td>
+              </tr>
+              <!-- Penglibatan Muzik Video: October 2023 -->
+              <tr>
+                <td><b>October 2023</b><br><small style="color: var(--accent);">[Creative Arts • Media]</small></td>
+                <td><b>Featured Cast / Acting Role</b></td>
+                <td>Official Music Video: <i>"Terus Bersinar"</i> – Hafiz Suip</td>
+                <td>Selected as an on-screen cast member for the official music video production, collaborating closely with professional film crews and delivering authentic visual expressions.</td>
+              </tr>
+              <!-- Era Persekolahan SMK -->
+              <tr>
+                <td><b>2019 – 2023</b></td>
+                <td><b>Library Prefect (Technical Bureau)</b></td>
+                <td>SMK. Bengkongan, Kota Marudu</td>
+                <td>Assisted with technical classification, metadata cataloging, and physical archiving of library resources.</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="4">
+                  All practical training attachments, event appointments, AI training cohorts &amp; agent builds, and creative media portfolios documented for academic verification (IMD318).
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- Creative & Technical Milestone Highlights -->
+      <section id="systems-log" class="glass-card hover-focus" style="margin-top: 48px;">
+        <span class="meta">Systems &amp; Media Telemetry</span>
+        <h4>Creative &amp; Technical Milestone Highlights</h4>
+        <p class="desc">Official telemetry log for digital automations, AI training &amp; agent builds, event operations, and professional media productions:</p>
+        <pre class="systems-log-pre">[CREATIVE_&amp;_SYSTEMS_LOG]
+Event Duty 01 : Floor Manager • Karnival Pendidikan MADANI Daerah Kota Marudu
+Event Duty 02 : Organizing Committee • MLBB Tournament (KBS &amp; Kelab MH-Esport)
+AI Training   : Student • Deploy AI Academy Cohort 3
+AI Agents/Bots: Created Hermes Agent &amp; OpenClaw Bot
+Intern Unit   : Pasukan Teknikal ICT Sekolah (PTIS) • PPD Kota Marudu
+Bot Identity  : NAVIS THE SMARTBOT (@ppdkmBot) • Telegram Webhook System
+Creative Media: Official Music Video "Terus Bersinar" - Hafiz Suip (Cast, Oct 2023)
+Leadership    : Student Representative Council (Candidate) • UiTM Samarahan
+Status        : Active Portfolio Asset • IMD318 Verified</pre>
+      </section>
+
+      <!-- Competencies & Distinctions (Ordered + Custom Marker Unordered) -->
+      <div id="competencies-distinctions" class="journey-grid" style="margin-top: 56px; margin-bottom: 10px;">
+        <article class="glass-card hover-focus">
+          <span class="meta">Ordered List</span>
+          <h4>Key Competencies Acquired Across Disciplines</h4>
+          <ol class="styled-list">
+            <li><b>District Event &amp; Floor Management:</b> Spearheaded stage timing, technical live coordination, and VIP protocol execution during the Karnival Pendidikan MADANI Peringkat Daerah Kota Marudu.</li>
+            <li><b>E-Sports Tournament Logistics:</b> Orchestrated tournament brackets, player coordination, match schedules, and technical lobby hosting for the KBS MLBB Championship organized by Kelab MH-Esport.</li>
+            <li><b>Applied AI, Agents &amp; Bot Development:</b> Expanded practical AI skills as a student in Deploy AI Academy Cohort 3 and created Hermes Agent and an OpenClaw bot alongside bot automation.</li>
+            <li><b>Cinematic Performance &amp; On-Screen Acting:</b> Gained practical set experience performing in front of professional cinematography cameras for commercial broadcast during October 2023 ("Terus Bersinar" - Hafiz Suip).</li>
+            <li><b>ICT Systems &amp; Hardware Support (PPD):</b> Technical diagnostics, network configuration, and hardware maintenance under Pasukan Teknikal ICT Sekolah (PTIS).</li>
+            <li><b>Digital Leadership &amp; Student Advocacy (UiTM):</b> Public representation, manifestos drafting, and active participation in anti-corruption youth summits.</li>
+            <li><b>Information Management &amp; Cataloging (SMK):</b> Foundational library record classification, metadata archiving, and secretarial executive duties.</li>
+          </ol>
+        </article>
+
+        <article class="glass-card hover-focus">
+          <span class="meta">Custom Marker List</span>
+          <h4>Co-Curricular &amp; Creative Distinctions</h4>
+          <ul class="styled-list custom-marker">
+            <li>Created Hermes Agent &amp; OpenClaw Bot</li>
+            <li>Student Participant – Deploy AI Academy Cohort 3</li>
+            <li>Floor Manager – Karnival Pendidikan MADANI Peringkat Daerah Kota Marudu</li>
+            <li>Organizing Committee (AJK Pelaksana) – Kejohanan MLBB Anjuran KBS &amp; Kelab MH-Esport</li>
+            <li>Industrial Training Certificate of Appreciation – PPD Kota Marudu</li>
+            <li>Featured Cast / On-Screen Acting Appearance in "Terus Bersinar" Music Video (Hafiz Suip, October 2023)</li>
+            <li>Student Representative Council (MPP 2025/2026) Candidate – UiTM Samarahan</li>
+            <li>Malaysia Future Leaders School (MFLS) Tier 2 Cohort 21 Graduate</li>
+            <li>Subject Excellence Award (Bahasa Melayu) SPM 2023 – SMK Bengkongan</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" id="site-footer">
+    <p>
+      <strong>Statement of Responsibility &amp; Ownership:</strong> This portfolio of experience was created by
+      <b>Aiman Bin Asman</b> (Diploma in Information Management, <abbr title="Universiti Teknologi MARA">UiTM</abbr> Sarawak) for <u>IMD318</u>.
+      All project descriptions, event operational records, and industrial training attachments are documented truthfully.
+    </p>
+    <div class="sitemap-links" aria-label="Site Map">
+      <strong>Site Map:</strong>
+      <a href="index.html">Home</a>
+      <a href="biodata.html">Biodata</a>
+      <a href="education.html">Education</a>
+      <a href="experience.html">Experience</a>
+      <a href="family.html">Family</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="#top">Back to Top ↑</a>
+    </div>
+    <p class="footer-meta">
+      Created: October 10, 2026 | Last Updated: November 27, 2026 | Data Collected: 2023–2026 |
+      Contact: <a href="mailto:aimanfik4647@gmail.com" style="color:var(--accent);">aimanfik4647@gmail.com</a>
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    /* ========================================================
+       7-SLIDE EXPERIENCE EVIDENCE SHOWCASE CONTROLLER
+       ======================================================== */
+    let currentExpSlide = 0;
+    const expSlides = document.querySelectorAll('.exp-slide');
+    const expDots = document.querySelectorAll('.exp-dot');
+    const expCaption = document.getElementById('exp-slide-caption');
+    const expLabels = [
+      'ARCHIVE NODE: [01 / 07] • SMK BENGKONGAN',
+      'ARCHIVE NODE: [02 / 07] • UITM SAMARAHAN',
+      'ARCHIVE NODE: [03 / 07] • PPD KOTA MARUDU (ICT INTERN)',
+      'ARCHIVE NODE: [04 / 07] • FLOOR MANAGER: KARNIVAL PENDIDIKAN MADANI',
+      'ARCHIVE NODE: [05 / 07] • AJK PELAKSANA: MLBB TOURNAMENT (KBS & MH-ESPORT)',
+      'ARCHIVE NODE: [06 / 07] • MV TERUS BERSINAR (OCTOBER 2023 SCENE)',
+      'ARCHIVE NODE: [07 / 07] • MV TERUS BERSINAR (OCTOBER 2023 BTS)'
+    ];
+
+    function showExpSlide(index) {
+      if (index >= expSlides.length) currentExpSlide = 0;
+      else if (index < 0) currentExpSlide = expSlides.length - 1;
+      else currentExpSlide = index;
+
+      expSlides.forEach((slide, idx) => slide.classList.toggle('active', idx === currentExpSlide));
+      expDots.forEach((dot, idx) => dot.classList.toggle('active', idx === currentExpSlide));
+
+      if (expCaption) {
+        expCaption.textContent = expLabels[currentExpSlide];
+      }
+    }
+
+    function changeExpSlide(direction) {
+      showExpSlide(currentExpSlide + direction);
+    }
+
+    function jumpExpSlide(index) {
+      showExpSlide(index);
+    }
+
+    setInterval(() => {
+      showExpSlide(currentExpSlide + 1);
+    }, 5000);
+  </script>
+</body>
+</html>
