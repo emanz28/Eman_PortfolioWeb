@@ -421,78 +421,8 @@ function initPageInteractions() {
 initPageInteractions();
 
 /* =========================================================
-5. SEAMLESS MULTI-PAGE NAVIGATION (GITHUB PAGES)
+5. PAGE NAVIGATION TRACKING (NATIVE MULTI-PAGE LOAD)
    ========================================================= */
-let activePageIntervals = [];
-
-async function loadPageSeamlessly(url, push = true) {
-  try {
-    const currentMain = document.querySelector('header.hero, section.section');
-    const currentContactStrip = document.querySelector('section.contact-strip');
-    if (currentMain) currentMain.classList.add('page-leaving');
-
-    const res = await fetch(url);
-    if (!res.ok) throw new Error('Fetch failed');
-    const html = await res.text();
-    const doc = new DOMParser().parseFromString(html, 'text/html');
-    const newMain = doc.querySelector('header.hero, section.section');
-    const newContactStrip = doc.querySelector('section.contact-strip');
-
-    if (!newMain || !currentMain) {
-      window.location.href = url;
-      return;
-    }
-
-    setTimeout(() => {
-      // Clear any intervals created by the previous page's inline script
-      activePageIntervals.forEach((id) => clearInterval(id));
-      activePageIntervals = [];
-
-      if (currentContactStrip) currentContactStrip.remove();
-      currentMain.replaceWith(newMain);
-      if (newContactStrip) newMain.after(newContactStrip);
-      document.title = doc.title;
-
-      const fileName = url.split('/').pop() || 'index.html';
-      document.querySelectorAll('.nav-link').forEach((link) => {
-        const href = link.getAttribute('href');
-        link.classList.toggle('active', href === fileName);
-      });
-      moveGhostToActive(false);
-
-      if (!document.getElementById('cvModal')) {
-        const fetchedModal = doc.getElementById('cvModal');
-        if (fetchedModal) document.body.appendChild(fetchedModal);
-      }
-
-      // Execute page-specific inline scripts safely inside an IIFE
-      doc.querySelectorAll('script:not([src])').forEach((oldScript) => {
-        const origSetInterval = window.setInterval;
-        window.setInterval = function (fn, delay, ...args) {
-          const id = origSetInterval(fn, delay, ...args);
-          activePageIntervals.push(id);
-          return id;
-        };
-
-        try {
-          const s = document.createElement('script');
-          s.textContent = `(function(){\n${oldScript.textContent}\n})();`;
-          document.body.appendChild(s);
-          s.remove();
-        } finally {
-          window.setInterval = origSetInterval;
-        }
-      });
-
-      if (push) history.pushState({ url }, '', url);
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      initPageInteractions();
-    }, 220);
-  } catch (err) {
-    window.location.href = url;
-  }
-}
-
 document.addEventListener('click', (e) => {
   const link = e.target.closest('a.nav-link, a.btn');
   if (!link) return;
@@ -502,17 +432,6 @@ document.addEventListener('click', (e) => {
   const activeLink = document.querySelector('.nav-link.active');
   if (activeLink) {
     sessionStorage.setItem('ghostPrevX', activeLink.offsetLeft + activeLink.offsetWidth / 2 - 14);
-  }
-
-  if (window.location.protocol !== 'file:') {
-    e.preventDefault();
-    loadPageSeamlessly(href, true);
-  }
-});
-
-window.addEventListener('popstate', () => {
-  if (window.location.protocol !== 'file:') {
-    loadPageSeamlessly(window.location.pathname.split('/').pop() || 'index.html', false);
   }
 });
 
